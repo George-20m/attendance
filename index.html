@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حضور نهضة القديسة بربارة 2026</title>
+<style>
+  :root { --bg:#f4f6f9; --card:#ffffff; --text:#1b2733; --muted:#5b6b7a; --blue:#1f4e78; --pink:#a23b72; --today:#2e8b57; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14181d; --card:#1f252c; --text:#e8edf2; --muted:#9aa8b5; --blue:#4a86b8; --pink:#c4639a; --today:#3fae72; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:16px; font-family: Arial, Tahoma, sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:560px; margin:0 auto; }
+  h1 { font-size:20px; text-align:center; margin:8px 0 4px; }
+  p.sub { text-align:center; color:var(--muted); margin:0 0 18px; font-size:14px; }
+  .day { background:var(--card); border-radius:12px; padding:14px; margin-bottom:12px; border:2px solid transparent; }
+  .day.today { border-color:var(--today); }
+  .day h2 { font-size:17px; margin:0 0 10px; display:flex; justify-content:space-between; align-items:center; }
+  .badge { font-size:12px; background:var(--today); color:#fff; padding:2px 8px; border-radius:10px; }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  a.btn { display:block; text-align:center; padding:14px 8px; border-radius:10px; color:#fff; text-decoration:none; font-size:17px; font-weight:bold; }
+  a.boys { background:var(--blue); }
+  a.girls { background:var(--pink); }
+  a.btn:active { opacity:.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>حضور نهضة القديسة بربارة 2026</h1>
+  <p class="sub">اختر اليوم ثم اضغط ولاد أو بنات</p>
+  <div id="days"></div>
+</div>
+
+<script>
+// date: month-day in 2026 (December). boys = ولاد, girls = بنات
+var DAYS = [
+  { date:"2026-12-09", label:"الأربعاء 9/12",
+    boys:"https://docs.google.com/spreadsheets/d/10ZTwcMEL_alEoqiKH8MKfBjFqbPceJARskifRfGB7n8/edit?usp=sharing",
+    girls:"https://docs.google.com/spreadsheets/d/1mkwts6nVJ1AoQEAIvB7z53wDdanop7S2DVgIhGDerg0/edit?usp=sharing" },
+  { date:"2026-12-10", label:"الخميس 10/12",
+    boys:"https://docs.google.com/spreadsheets/d/1oVTpsN7nw1ytxUCw-oW63EayNDtkPIXjm7tC4TJvlrU/edit?usp=sharing",
+    girls:"https://docs.google.com/spreadsheets/d/16yPhRjaYR73eNVhzxVn_BrR6EUJLv2sIRn9pE4cvhcs/edit?usp=sharing" },
+  { date:"2026-12-11", label:"الجمعة 11/12",
+    boys:"https://docs.google.com/spreadsheets/d/10LI_q5aizNNXfbc1-1Qe-K0LAXCw3LOnW4scaDRPyaM/edit?usp=sharing",
+    girls:"https://docs.google.com/spreadsheets/d/1kjLtk4-7Qiui_ZjMMr1B54qRO0sFGvIStqFDUbhnTbc/edit?usp=sharing" },
+  { date:"2026-12-12", label:"السبت 12/12",
+    boys:"https://docs.google.com/spreadsheets/d/1FgV3DMU0XeJXpAonU7Wg77K_UkR4CoDDyD0S4PYaL9Y/edit?usp=sharing",
+    girls:"https://docs.google.com/spreadsheets/d/1b1iM7_qbaPsjNW-inxcidKa6hwcn5Zy5eWOmj0RL0RU/edit?usp=sharing" },
+  { date:"2026-12-13", label:"الأحد 13/12",
+    boys:"https://docs.google.com/spreadsheets/d/1y3srm2o_KUdng5w8PoG9mGHc_Z4zUXJTKieCM5RM0pQ/edit?usp=sharing",
+    girls:"https://docs.google.com/spreadsheets/d/1xVGbcBGXmui_Hr4sh6nrAhHsUxblbCZyaAbzd07j_PE/edit?usp=sharing" },
+  { date:"2026-12-14", label:"الاثنين 14/12",
+    boys:"https://docs.google.com/spreadsheets/d/1wELxz9AVgjBou7d69tJtz50dpfBOMVV3u9ri-Uo4Q0A/edit?usp=sharing",
+    girls:"https://docs.google.com/spreadsheets/d/17zWWsvquES-mND1c9apHbp7V-R3O9lr-kGw_GdSMjYQ/edit?usp=sharing" },
+  { date:"2026-12-15", label:"الثلاثاء 15/12",
+    boys:"https://docs.google.com/spreadsheets/d/1KxrjCEmbjV_C1rnkDs3zJBc3QAgFipb7VGKb-TAtRJI/edit?usp=sharing",
+    girls:"https://docs.google.com/spreadsheets/d/1euiA16Qz5ncK3L4ApELRyBGaGgvMnqu9bR1KsFnfspQ/edit?usp=sharing" },
+  { date:"2026-12-16", label:"الأربعاء 16/12",
+    boys:"https://docs.google.com/spreadsheets/d/1wmD9RSsykaE0t6EZGOTtTtnNm5SoXPFMZ7-5eNQ0RfE/edit?usp=sharing",
+    girls:"https://docs.google.com/spreadsheets/d/1dcS1L5C-Oq1btlj-fYxHLVOFmynGoCzWntW5gkZ1zog/edit?usp=sharing" }
+];
+
+var now = new Date();
+var todayStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+var box = document.getElementById("days");
+
+DAYS.forEach(function (d) {
+  var isToday = d.date === todayStr;
+  var div = document.createElement("div");
+  div.className = "day" + (isToday ? " today" : "");
+  div.innerHTML =
+    '<h2><span>' + d.label + '</span>' + (isToday ? '<span class="badge">اليوم</span>' : '') + '</h2>' +
+    '<div class="btns">' +
+      '<a class="btn boys" href="' + d.boys + '" target="_blank" rel="noopener">ولاد</a>' +
+      '<a class="btn girls" href="' + d.girls + '" target="_blank" rel="noopener">بنات</a>' +
+    '</div>';
+  box.appendChild(div);
+  if (isToday) { setTimeout(function () { div.scrollIntoView({ block: "center" }); }, 100); }
+});
+</script>
+</body>
+</html>
